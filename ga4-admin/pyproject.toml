@@ -1,0 +1,12 @@
+[project]
+name = "ga4-admin-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.2,<2", "google-auth", "requests"]
+
+[project.scripts]
+ga4-admin-mcp = "ga4_admin_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

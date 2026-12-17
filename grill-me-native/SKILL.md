@@ -1,6 +1,7 @@
 ---
 name: grill-me-native
 description: Grills a plan, design, or decision through the agent's native interactive multiple-choice UI (Claude Code or Cursor) — one question at a time, each with a recommended option. Assumes an expert user at standard pressure; focuses on requirements and implementation, not edge cases. Use when the user says "grill me", "grill me native", "stress-test this", "challenge my plan", or invokes /grill-me-native.
+disable-model-invocation: true
 ---
 
 # Grill Me Native
@@ -12,7 +13,8 @@ This is not hostile debate. It is calibrated pressure at a fixed setting: **expe
 ## Core Rules
 
 - **Call `AskUserQuestion`. Every question, no exceptions.** One question per call. Never print a question as prose (see Escape Hatches for the only two exemptions).
-- Every question carries a recommended answer as its first option.
+- Every question carries a recommended answer as its first option. The recommendation is the simplest option that meets the stated goal, never the most complete.
+- Don't ask design questions the user didn't raise (verdict taxonomies, registries, extra layers); ask only what the literal request leaves open.
 - If the answer is in files, code, docs, issues, or logs, read those first instead of asking. Read the implementation surface **to find what to ask about**, not only to avoid asking.
 - Skip domain basics. The user knows the terrain — pressure-test tradeoffs and the implementation path instead.
 - **Do not dwell on error handling, edge cases, or failure modes.** Ask about them only when they change the shape of the plan, or when the user raises them — but a contract mismatch is not an edge case; raise it.

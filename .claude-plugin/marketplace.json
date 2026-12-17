@@ -25,6 +25,14 @@
       "description": "Scans a PHP 8.3 codebase for PHP 8.4 and 8.5 incompatible changes and deprecations and writes a compatibility report.",
       "strict": false,
       "skills": ["."]
+    },
+    {
+      "name": "ga4-admin",
+      "source": "./ga4-admin",
+      "description": "MCP server + skill that lets an agent create and manage GA4 configuration through the Admin API.",
+      "strict": false,
+      "skills": ["."],
+      "mcpServers": "./.mcp.json"
     }
   ]
 }
